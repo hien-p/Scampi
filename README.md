@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sui Wallet Cleanup
+
+A lightweight, web-based utility to empower Sui users to identify, classify, and safely remove unwanted objects (spam NFTs) from their wallets.
+
+## Features
+
+- **Wallet Integration**: Connects with Suiet, Martian, Ethos, and other standard wallets.
+- **Asset Discovery**: Scans wallet for non-coin objects (NFTs).
+- **Classification Engine**:
+  - **Legit**: Verified against a developer-maintained approved list.
+  - **Scam**: Detected via Sui Guardians blocklists (packages, objects, domains).
+  - **Suspicious**: Flagged by heuristic analysis (keywords like "Claim", "Reward", URL names).
+- **Cleanup Actions**:
+  - **Burn**: Batch transfer objects to the null address (`0x0...0`) using Programmable Transaction Blocks (PTBs).
+  - **Hide**: Locally hide assets from the dashboard without on-chain interaction.
+- **Community Voting**: (MVP) View and cast votes on package legitimacy (Legit vs Scam).
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js v18+
+- pnpm or npm
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/yourusername/sui-wallet-cleanup.git
+   cd sui_wallet_cleanup
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Frontend**: Next.js 14 (App Router), React, Tailwind CSS.
+- **State Management**: TanStack Query (React Query).
+- **Blockchain Interaction**: `@mysten/sui` SDK, `@mysten/dapp-kit`.
+- **Security**: `dompurify` for metadata sanitization.
 
-## Deploy on Vercel
+## Usage Guide
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Connect Wallet**: Click the "Connect Wallet" button.
+2. **Scan**: The app automatically fetches your owned objects.
+3. **Review**:
+   - Check the status badges (Green Shield = Legit, Red Shield = Scam).
+   - Use the filter tabs to view specific categories.
+4. **Clean**:
+   - Select unwanted items.
+   - Click "Burn Selected".
+   - Review the gas estimate in the modal.
+   - Confirm the transaction in your wallet.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Disclaimer
+
+This tool is provided "as is". "Burning" assets transfers them to a null address, making them permanently irretrievable. Always verify the items you are selecting before confirming the transaction.
